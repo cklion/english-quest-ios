@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#eaf6ff">
+<meta name="description" content="单词像素岛：横屏像素风离线英语学习 RPG —— 分级词库、SRS 背词、剧情冒险、考试挑战、商店与词灵图鉴。">
+<title>单词像素岛 · 词汇大陆大冒险</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page-bg" aria-hidden="true"></div>
+<div class="page-scan" aria-hidden="true"></div>
+<div id="viewport">
+  <div id="shell">
+    <div id="stage">
+      <div class="crt" aria-hidden="true"></div>
+      <header id="topbar">
+        <div class="brand" data-act="go" data-view="home" role="button" tabindex="0">
+          <span class="px-icon brand-star" data-icon="star"></span>
+          <div><b>单词像素岛</b><small>PIXEL WORD ISLE</small></div>
+        </div>
+        <button class="bank-chip" type="button" data-act="open-bank-picker" id="top-bank" title="点击切换词库">当前词库：小学</button>
+        <div class="top-stats">
+          <div class="tchip coin" title="金币"><span class="px-icon" data-icon="coin"></span><b id="top-coins">0</b></div>
+          <div class="tchip streak" title="连续打卡"><span class="px-icon" data-icon="fire"></span><b id="top-streak">0</b><small>天</small></div>
+          <div class="tchip daily" title="今日新学"><span class="px-icon" data-icon="book"></span><small class="tlabel">今日新学</small><b id="top-new">0/10</b></div>
+          <div class="tchip daily" title="今日待复习"><span class="px-icon" data-icon="refresh"></span><small class="tlabel">今日待复习</small><b id="top-due">0</b></div>
+        </div>
+        <span class="flex-spacer"></span>
+        <button class="btn small ghost" id="btn-focus-exit" data-act="focus-exit" type="button" style="display:none">← 返回</button>
+        <button class="icon-btn" id="btn-sound" data-act="toggle-sound" type="button" aria-label="声音总开关"><span class="px-icon" data-icon="soundOn"></span></button>
+        <button class="icon-btn" id="btn-settings" data-act="open-settings" type="button" aria-label="设置"><span class="px-icon" data-icon="gear"></span></button>
+      </header>
+
+      <div id="app">
+        <aside id="rail" aria-label="主导航">
+          <button class="nav-btn" type="button" data-act="go" data-view="home"><span class="px-icon" data-icon="house"></span><span>首页</span></button>
+          <button class="nav-btn" type="button" data-act="go" data-view="learn"><span class="px-icon" data-icon="book"></span><span>学习</span></button>
+          <button class="nav-btn" type="button" data-act="go" data-view="exam"><span class="px-icon" data-icon="note"></span><span>考试</span></button>
+          <button class="nav-btn" type="button" data-act="go" data-view="shop"><span class="px-icon" data-icon="bag"></span><span>商店</span></button>
+          <button class="nav-btn" type="button" data-act="go" data-view="codex"><span class="px-icon" data-icon="egg"></span><span>图鉴</span></button>
+          <button class="nav-btn" type="button" data-act="go" data-view="stats"><span class="px-icon" data-icon="chart"></span><span>统计</span></button>
+        </aside>
+        <main id="main"></main>
+      </div>
+
+      <section id="focus" hidden>
+        <div class="f-scene">
+          <canvas id="world" aria-hidden="true"></canvas>
+          <div class="scene-top" id="scene-top"></div>
+          <div class="scene-bot" id="scene-bot"></div>
+        </div>
+        <div class="f-pane" id="f-pane"></div>
+      </section>
+
+      <div class="overlay" id="overlay" hidden><div id="overlay-inner"></div></div>
+      <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="page-hint">横屏体验 · 触屏 / 鼠标 / 键盘均可 · 100% 离线 · 进度保存在本机</div>
+</div>
+
+<div id="splash" aria-hidden="true">
+  <div class="splash-inner">
+    <div class="splash-logo"><span class="px-icon" data-icon="star"></span></div>
+    <h1>单词像素岛</h1>
+    <p id="splash-quote" class="splash-quote">每天进步一点点，就已经很棒了。</p>
+    <div class="splash-dots"><i></i><i></i><i></i></div>
+  </div>
+</div>
+
+<script src="data/extended.js"></script>
+<script src="data/senses.js"></script>
+<script src="data/words.js"></script>
+<script src="audio.js"></script>
+<script src="sprites.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
