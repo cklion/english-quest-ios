@@ -53,3 +53,9 @@ xcodebuild -project EnglishQuest.xcodeproj -scheme EnglishQuest -configuration R
 mkdir -p build/ipa/Payload && cp -R build/Build/Products/Release-iphoneos/EnglishQuest.app build/ipa/Payload/
 cd build/ipa && zip -qry EnglishQuest-unsigned.ipa Payload
 ```
+
+## 本次云端构建结果（已验证）
+- GitHub Actions 运行 #4（`runs-on: macos-15`，XcodeGen 1.x + Xcode macOS 云端）**构建成功**，产出未签名 IPA：
+  - `dist/单词像素岛-iOS-1.0-unsigned.ipa`（72.4 MB，arm64 Mach-O，含 `www/` 全套离线游戏资源与发音音频）
+  - SHA-256：`7d8cf37e3280153ec6934a73b7fc3829ba83cfee3086a0107fdaca990cdda5de`
+- 说明：仓库首次构建时 `macos-latest` / `macos-15-intel` 排队 15 分钟未分配到 runner；改用 `macos-15`（arm64 标准 macOS runner）后数分钟内成功。工作流已固定使用 `macos-15`。
